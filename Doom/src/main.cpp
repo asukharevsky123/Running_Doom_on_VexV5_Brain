@@ -8,14 +8,18 @@ using namespace lemlib;
 // controller
 Controller controller(E_CONTROLLER_MASTER);
 
+// make asset for frame
+LV_IMAGE_DECLARE(frame);
+
 // initialize function. Runs on program startup
 void initialize() {
     lcd::initialize(); // initialize brain screen
     // print position to brain screen
     Task screen_task([&]() {
         while (true) {
-            // print robot location to the brain screen
-			
+			lv_obj_t* img = lv_image_create(lv_screen_active());
+			lv_image_set_src(img, &frame);
+			lv_obj_center(img);
             // delay to save resources
             delay(33);
         }
