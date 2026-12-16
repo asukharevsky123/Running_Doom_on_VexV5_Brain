@@ -10,7 +10,6 @@ using namespace lemlib;
 Controller controller(E_CONTROLLER_MASTER);
 
 // make asset for frame
-LV_IMAGE_DECLARE(frame);
 LV_IMAGE_DECLARE(doom_loading_screen);
 
 // initialize function. Runs on program startup
@@ -25,6 +24,7 @@ void initialize() {
 				lv_obj_center(img);
 				delay(100);
 			} else {
+				LV_IMAGE_DECLARE(frame);
 				lv_obj_t* img = lv_image_create(lv_screen_active());
 				lv_image_set_src(img, &frame);
 				lv_obj_center(img);
