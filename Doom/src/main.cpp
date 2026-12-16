@@ -23,13 +23,13 @@ void initialize() {
 				lv_obj_t* img = lv_image_create(lv_screen_active());
 				lv_image_set_src(img, &doom_loading_screen);
 				lv_obj_center(img);
+				delay(100);
 			} else {
 				lv_obj_t* img = lv_image_create(lv_screen_active());
 				lv_image_set_src(img, &frame);
 				lv_obj_center(img);
+            	delay(33);
 			}
-            // delay to save resources
-            delay(33);
         }
     });
 }
