@@ -17,7 +17,7 @@ void initialize() {
             // print robot location to the brain screen
 			
             // delay to save resources
-            delay(20);
+            delay(33);
         }
     });
 }
