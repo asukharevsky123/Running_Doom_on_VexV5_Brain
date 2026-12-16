@@ -1,8 +1,12 @@
 #include "main.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "pros/misc.h"
 using namespace std;
 using namespace pros;
 using namespace lemlib;
+
+// controller
+Controller controller(E_CONTROLLER_MASTER);
 
 // initialize function. Runs on program startup
 void initialize() {
@@ -44,6 +48,14 @@ void autonomous() {}
  */
 void opcontrol() {
 	while (true) {
-	
+		// button mappings
+		int rightX = controller.get_analog(E_CONTROLLER_ANALOG_RIGHT_X);
+		int rightY = controller.get_analog(E_CONTROLLER_ANALOG_RIGHT_Y);
+		int leftX = controller.get_analog(E_CONTROLLER_ANALOG_LEFT_X);
+		int leftY = controller.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+
+		int trigger = controller.get_digital_new_press(E_CONTROLLER_DIGITAL_R1);
+		int jump = controller.get_digital_new_press(E_CONTROLLER_DIGITAL_L1);
+		int crouch = controller.get_digital_new_press(E_CONTROLLER_DIGITAL_L2);
 	}
 }
