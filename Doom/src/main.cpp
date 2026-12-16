@@ -11,7 +11,7 @@ Controller controller(E_CONTROLLER_MASTER);
 
 // make asset for frame
 LV_IMAGE_DECLARE(frame);
-LV_IMAGE_DECLARE(loading_screen);
+LV_IMAGE_DECLARE(doom_loading_screen);
 
 // initialize function. Runs on program startup
 void initialize() {
@@ -21,7 +21,7 @@ void initialize() {
         while (true) {
 			if (loading){
 				lv_obj_t* img = lv_image_create(lv_screen_active());
-				lv_image_set_src(img, &loading_screen);
+				lv_image_set_src(img, &doom_loading_screen);
 				lv_obj_center(img);
 			} else {
 				lv_obj_t* img = lv_image_create(lv_screen_active());
